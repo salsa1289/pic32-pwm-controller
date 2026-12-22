@@ -77,10 +77,3 @@ flowchart TD
 ## Build and run
 
 Create an MPLAB X standalone project for the PIC32MX460F512L using Microchip XC32, add [src/main.c](src/main.c), and build/program the EasyPIC Fusion v7 board with the matching keypad, LED and TFT wiring. The source is transcribed from the submitted report's appendix; the original hardware demonstration was successful, but this extracted copy has not been independently rebuilt on XC32.
-
-## Contributions
-
-- **Saif Alsabe:** PIC32 firmware design, including clock setup, keypad scanning and debounce, PWM configuration, numeric input validation and control logic; all project implementation except LCD integration.
-- **Hassan Hanif:** TFT LCD integration and display driver.
-
-Shared with permission as an academic portfolio project. This is an LED prototype, not a validated medical device.
