@@ -43,6 +43,37 @@ With PBCLK = 40 MHz, a 1:4 Timer2 prescaler and PR2 = 9999, the nominal PWM peri
 
 These are observations from the original project report; the waveform timing above is calculated, not an oscilloscope measurement.
 
+## Hardware demonstration
+
+The photographs below are extracted from the original project report and show the physical board at each duty setting. At 25%, a pending entry of 50 has not yet been confirmed, demonstrating that the applied duty remains unchanged.
+
+| 25% duty | 50% duty |
+| --- | --- |
+| ![25% duty](docs/hardware-25pct.jpg) | ![50% duty](docs/hardware-50pct.jpg) |
+
+| 75% duty | 100% duty |
+| --- | --- |
+| ![75% duty](docs/hardware-75pct.jpg) | ![100% duty](docs/hardware-100pct.jpg) |
+
+## Input state sequence
+
+```mermaid
+flowchart TD
+  A["Initialize peripherals; duty = 0%"] --> B["Main screen"]
+  B --> C["Read debounced key"]
+  C --> D{"Key"}
+  D -->|Digit| E["Append if fewer than 3 digits"]
+  D -->|Backspace| F["Delete last digit"]
+  D -->|Confirm| G{"Entry 0–100?"}
+  D -->|Other| B
+  E --> B
+  F --> B
+  G -->|Yes| H["Update OC1RS; clear entry"]
+  G -->|No| I["Show error; retain output"]
+  H --> B
+  I --> B
+```
+
 ## Build and run
 
 Create an MPLAB X standalone project for the PIC32MX460F512L using Microchip XC32, add [src/main.c](src/main.c), and build/program the EasyPIC Fusion v7 board with the matching keypad, LED and TFT wiring. The source is transcribed from the submitted report's appendix; the original hardware demonstration was successful, but this extracted copy has not been independently rebuilt on XC32.
